@@ -72,7 +72,7 @@ export function FollowupDashboard({ last, entries, daysTracked, khatmahCount, lo
             <p className="followup-juz">الجزء {getJuz(last.surah, last.ayah)}</p>
             <p className="followup-saved-date"><CalendarDays />{new Intl.DateTimeFormat("ar", { dateStyle: "medium", timeStyle: "short" }).format(new Date(last.at))}</p>
             {last.note && <p className="followup-note">📝 {last.note}</p>}
-          </> : <><h2 className="followup-surah font-display">آخر ما وصلت إليه</h2><p className="text-sm leading-7">لم تسجّل موضعك بعد</p><Button variant="secondary" onClick={onEdit}>حدد للمتابعة</Button></>}
+          </> : <><h2 className="followup-surah font-display">{khatmahCount > 0 ? "سورة الفاتحة" : "آخر ما وصلت إليه"}</h2><p className="text-sm leading-7">{khatmahCount > 0 ? "بداية ختمة جديدة — الآية ١" : "لم تسجّل موضعك بعد"}</p><Button variant="secondary" onClick={onEdit}>حدد للمتابعة</Button></>}
         </div>
         <div className="followup-book-area"><span className="followup-last-label">آخر ما وصلت إليه 📖</span><Button asChild variant="ghost" className="followup-book-link"><Link to="/mushaf" aria-label="القراءة من المصحف" title="القراءة من المصحف"><img src={mushaf} alt="مصحف مفتوح" /></Link></Button>{last?.note && <Button variant="destructive" className="followup-delete-note" onClick={onDeleteNote}>حذف الملاحظة 🗑</Button>}</div>
       </section>

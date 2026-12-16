@@ -1,6 +1,8 @@
 import { localDayKey } from "@/lib/local-date";
 import { readingEntriesSchema } from "@/lib/backup-schema";
 import { useCallback, useEffect, useState } from "react";
+import { appendReadingEntry, currentReadingEntries } from "@/lib/reading-cycle";
+import { useKhatmahs } from "./useKhatmahs";
 
 export type ReadingEntry = {
   id: string;
@@ -26,6 +28,7 @@ function read(): ReadingEntry[] {
 }
 
 export function useReadingLog() {
+  const { addCompletedKhatmah } = useKhatmahs();
   const [entries, setEntries] = useState<ReadingEntry[]>([]);
   const [loaded, setLoaded] = useState(false);
 
@@ -52,10 +55,12 @@ export function useReadingLog() {
         at: new Date().toISOString(),
         ...(note && note.trim() ? { note: note.trim() } : {}),
       };
-      persist([entry, ...read()]);
+      const next = appendReadingEntry(read(), entry);
+      persist(next.entries);
+      if (next.completed) addCompletedKhatmah({ id: entry.id, at: entry.at });
       return entry;
     },
-    [persist],
+    [persist, addCompletedKhatmah],
   );
 
   const updateEntry = useCallback(
@@ -87,11 +92,13 @@ export function useReadingLog() {
 
   const clearAll = useCallback(() => persist([]), [persist]);
 
-  const last = entries[0] ?? null;
-  const daysTracked = new Set(entries.map((e) => localDayKey(e.at))).size;
+  const currentEntries = currentReadingEntries(entries);
+  const last = currentEntries[0] ?? null;
+  const daysTracked = new Set(currentEntries.map((e) => localDayKey(e.at))).size;
 
   return {
     entries,
+    currentEntries,
     last,
     daysTracked,
     loaded,

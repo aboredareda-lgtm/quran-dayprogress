@@ -26,14 +26,22 @@ export function useKhatmahs() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    setKhatmahs(read());
+    const refresh = () => setKhatmahs(read());
+    refresh();
     setLoaded(true);
+    window.addEventListener("wird:khatmahs-changed", refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener("wird:khatmahs-changed", refresh);
+      window.removeEventListener("storage", refresh);
+    };
   }, []);
 
   const persist = useCallback((next: Khatmah[]) => {
     setKhatmahs(next);
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event("wird:khatmahs-changed"));
     } catch {
       /* تجاهل */
     }
@@ -53,5 +61,10 @@ export function useKhatmahs() {
     [persist],
   );
 
-  return { khatmahs, count: khatmahs.length, loaded, addKhatmah, removeKhatmah };
+  const addCompletedKhatmah = useCallback((item: Khatmah) => {
+    const previous = read();
+    if (!previous.some(khatmah => khatmah.id === item.id)) persist([item, ...previous]);
+  }, [persist]);
+
+  return { khatmahs, count: khatmahs.length, loaded, addKhatmah, addCompletedKhatmah, removeKhatmah };
 }

@@ -54,8 +54,8 @@ function formatDate(iso: string) {
 
 function Index() {
   const navigate = useNavigate();
-  const { last, daysTracked, entries, loaded, addEntry, updateEntry } = useReadingLog();
-  const { count: khatmahCount, addKhatmah } = useKhatmahs();
+  const { last, daysTracked, currentEntries: entries, loaded, addEntry, updateEntry } = useReadingLog();
+  const { count: khatmahCount } = useKhatmahs();
 
   // عند كل فتح للبرنامج → صفحة الترحيب
   useEffect(() => {
@@ -110,7 +110,6 @@ function Index() {
 
     // إتمام المصحف (سورة الناس) → تسجيل ختمة
     const finished = surah === 114 && safeAyah >= getSurah(114).ayahs;
-    if (finished) addKhatmah();
     setKhatmahSaved(finished);
 
     setEditing(false);
@@ -200,7 +199,7 @@ function Index() {
                 </>
               ) : (
                 <p className="mt-3 text-base font-medium leading-relaxed">
-                  لم تسجّل موضعك بعد — ابدأ الآن وسجّل أول موضع.
+                  {khatmahCount > 0 ? "بداية ختمة جديدة — سورة الفاتحة، الآية ١" : "لم تسجّل موضعك بعد — ابدأ الآن وسجّل أول موضع."}
                 </p>
               )}
             </div>
