@@ -23,6 +23,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as QiblaRouteImport } from './routes/qibla'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as WirdGuideRouteImport } from './routes/wird-guide'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +95,11 @@ const WelcomeRoute = WelcomeRouteImport.update({
   path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WirdGuideRoute = WirdGuideRouteImport.update({
+  id: '/wird-guide',
+  path: '/wird-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/qibla': typeof QiblaRoute
   '/settings': typeof SettingsRoute
   '/welcome': typeof WelcomeRoute
+  '/wird-guide': typeof WirdGuideRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/qibla': typeof QiblaRoute
   '/settings': typeof SettingsRoute
   '/welcome': typeof WelcomeRoute
+  '/wird-guide': typeof WirdGuideRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/qibla': typeof QiblaRoute
   '/settings': typeof SettingsRoute
   '/welcome': typeof WelcomeRoute
+  '/wird-guide': typeof WirdGuideRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/qibla'
     | '/settings'
     | '/welcome'
+    | '/wird-guide'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/qibla'
     | '/settings'
     | '/welcome'
+    | '/wird-guide'
   id:
     | '__root__'
     | '/'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/qibla'
     | '/settings'
     | '/welcome'
+    | '/wird-guide'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   QiblaRoute: typeof QiblaRoute
   SettingsRoute: typeof SettingsRoute
   WelcomeRoute: typeof WelcomeRoute
+  WirdGuideRoute: typeof WirdGuideRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -312,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wird-guide': {
+      id: '/wird-guide'
+      path: '/wird-guide'
+      fullPath: '/wird-guide'
+      preLoaderRoute: typeof WirdGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   QiblaRoute: QiblaRoute,
   SettingsRoute: SettingsRoute,
   WelcomeRoute: WelcomeRoute,
+  WirdGuideRoute: WirdGuideRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
