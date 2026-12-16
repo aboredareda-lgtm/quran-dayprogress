@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdhkarRouteImport } from './routes/adhkar'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as FollowupGuideRouteImport } from './routes/followup-guide'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as MushafRouteImport } from './routes/mushaf'
 import { Route as NameRouteImport } from './routes/name'
@@ -41,6 +42,11 @@ const ContactRoute = ContactRouteImport.update({
 const FavoritesRoute = FavoritesRouteImport.update({
   id: '/favorites',
   path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FollowupGuideRoute = FollowupGuideRouteImport.update({
+  id: '/followup-guide',
+  path: '/followup-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoryRoute = HistoryRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/adhkar': typeof AdhkarRoute
   '/contact': typeof ContactRoute
   '/favorites': typeof FavoritesRoute
+  '/followup-guide': typeof FollowupGuideRoute
   '/history': typeof HistoryRoute
   '/mushaf': typeof MushafRoute
   '/name': typeof NameRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/adhkar': typeof AdhkarRoute
   '/contact': typeof ContactRoute
   '/favorites': typeof FavoritesRoute
+  '/followup-guide': typeof FollowupGuideRoute
   '/history': typeof HistoryRoute
   '/mushaf': typeof MushafRoute
   '/name': typeof NameRoute
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/adhkar': typeof AdhkarRoute
   '/contact': typeof ContactRoute
   '/favorites': typeof FavoritesRoute
+  '/followup-guide': typeof FollowupGuideRoute
   '/history': typeof HistoryRoute
   '/mushaf': typeof MushafRoute
   '/name': typeof NameRoute
@@ -142,6 +151,7 @@ export interface FileRouteTypes {
     | '/adhkar'
     | '/contact'
     | '/favorites'
+    | '/followup-guide'
     | '/history'
     | '/mushaf'
     | '/name'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/adhkar'
     | '/contact'
     | '/favorites'
+    | '/followup-guide'
     | '/history'
     | '/mushaf'
     | '/name'
@@ -172,6 +183,7 @@ export interface FileRouteTypes {
     | '/adhkar'
     | '/contact'
     | '/favorites'
+    | '/followup-guide'
     | '/history'
     | '/mushaf'
     | '/name'
@@ -188,6 +200,7 @@ export interface RootRouteChildren {
   AdhkarRoute: typeof AdhkarRoute
   ContactRoute: typeof ContactRoute
   FavoritesRoute: typeof FavoritesRoute
+  FollowupGuideRoute: typeof FollowupGuideRoute
   HistoryRoute: typeof HistoryRoute
   MushafRoute: typeof MushafRoute
   NameRoute: typeof NameRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/favorites'
       fullPath: '/favorites'
       preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/followup-guide': {
+      id: '/followup-guide'
+      path: '/followup-guide'
+      fullPath: '/followup-guide'
+      preLoaderRoute: typeof FollowupGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/history': {
@@ -300,6 +320,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdhkarRoute: AdhkarRoute,
   ContactRoute: ContactRoute,
   FavoritesRoute: FavoritesRoute,
+  FollowupGuideRoute: FollowupGuideRoute,
   HistoryRoute: HistoryRoute,
   MushafRoute: MushafRoute,
   NameRoute: NameRoute,
